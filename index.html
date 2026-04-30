@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Purging Trials — Powerless Trilogy Trivia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #07070f;
+            --bg-card: #0e0e1c;
+            --bg-card-hover: #14142a;
+            --gold: #c8a84a;
+            --gold-light: #e8c870;
+            --gold-dark: #8a7030;
+            --gold-glow: rgba(200, 168, 74, 0.3);
+            --crimson: #6a1428;
+            --crimson-light: #9a2040;
+            --cream: #e8dcc8;
+            --muted: #7a7060;
+            --correct-bg: #0a2a0e;
+            --correct: #3a8a4a;
+            --correct-light: #5aaa6a;
+            --wrong-bg: #2a0a0a;
+            --wrong: #8a2a2a;
+            --wrong-light: #bb5050;
+            --border: rgba(200, 168, 74, 0.18);
+        }
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { width: 100%; height: 100%; overflow: hidden; }
+        body {
+            background: var(--bg);
+            color: var(--cream);
+            font-family: 'Crimson Text', Georgia, serif;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+        #particles {
+            position: fixed; top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none; z-index: 0;
+        }
+        .screen {
+            position: fixed; top: 0; left: 0;
+            width: 100%; height: 100%;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            padding: 1.5rem 2rem;
+            opacity: 0; pointer-events: none;
+            transition: opacity 0.5s ease;
+            z-index: 1;
+            overflow-y: auto; overflow-x: hidden;
+            -webkit-overflow-scrolling: touch;
+        }
+        .screen.active { opacity: 1; pointer-events: all; }
+
+        /* ── Decorative ── */
+        .ornament { color: var(--gold); font-size: 1.3rem; letter-spacing: 0.5rem; margin: 0.4rem 0; }
+        .divider {
+            width: 100%; max-width: 420px; height: 1px;
+            background: linear-gradient(to right, transparent, var(--gold-dark), var(--gold), var(--gold-dark), transparent);
+            margin: 1rem auto;
+        }
+
+        /* ── Buttons ── */
+        .btn-primary {
+            font-family: 'Cinzel', serif; font-size: 0.85rem; font-weight: 700;
+            letter-spacing: 0.18em; text-transform: uppercase;
+            color: #0a0a14; background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%);
+            border: none; border-radius: 4px; padding: 0.85rem 2.5rem;
+            cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 20px rgba(200,168,74,0.3); min-width: 200px;
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 30px rgba(200,168,74,0.5); }
+        .btn-primary:active { transform: translateY(0); }
+        .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+        /* ── INTRO SCREEN ── */
+        #intro-screen { text-align: center; gap: 0; }
+        .game-title {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2.2rem, 7vw, 4.2rem);
+            font-weight: 900; color: var(--gold);
+            letter-spacing: 0.12em; line-height: 1.1;
+            text-shadow: 0 0 40px var(--gold-glow), 0 0 80px rgba(200,168,74,0.1);
+            margin-bottom: 0.3rem;
+            animation: titlePulse 3s ease-in-out infinite;
+        }
+        @keyframes titlePulse {
+            0%, 100% { text-shadow: 0 0 40px var(--gold-glow), 0 0 80px rgba(200,168,74,0.1); }
+            50% { text-shadow: 0 0 70px rgba(200,168,74,0.7), 0 0 140px rgba(200,168,74,0.25); }
+        }
+        .game-subtitle {
+            font-family: 'Crimson Text', serif; font-style: italic;
+            font-size: 1.15rem; color: var(--muted); letter-spacing: 0.12em;
+            margin-bottom: 1.4rem;
+        }
+        .intro-tagline {
+            font-family: 'Crimson Text', serif; font-style: italic;
+            font-size: 1.05rem; color: var(--cream); opacity: 0.75;
+            max-width: 480px; margin: 0 auto 2rem; line-height: 1.7;
+        }
+        .intro-form {
+            display: flex; flex-direction: column; align-items: center;
+            gap: 0.75rem; width: 100%; max-width: 340px;
+        }
+        .intro-form label {
+            font-family: 'Cinzel', serif; font-size: 0.75rem;
+            letter-spacing: 0.18em; color: var(--gold); text-transform: uppercase;
+        }
+        .intro-form input {
+            width: 100%; background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: 4px; padding: 0.8rem 1.2rem; color: var(--cream);
+            font-family: 'Crimson Text', serif; font-size: 1.1rem; text-align: center;
+            outline: none; transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        .intro-form input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-glow); }
+        .intro-form input::placeholder { color: var(--muted); }
+        .intro-form input.error { border-color: var(--wrong); animation: shake 0.4s ease; }
+
+        /* ── ROUND INTRO ── */
+        #round-intro-screen { text-align: center; gap: 0; }
+        .round-number {
+            font-family: 'Cinzel', serif; font-size: 0.75rem;
+            letter-spacing: 0.35em; color: var(--gold-dark);
+            text-transform: uppercase; margin-bottom: 0.4rem;
+        }
+        .round-name {
+            font-family: 'Cinzel', serif; font-size: clamp(2rem, 5.5vw, 3.5rem);
+            font-weight: 700; color: var(--gold); letter-spacing: 0.1em;
+            margin-bottom: 0.4rem; text-shadow: 0 0 40px var(--gold-glow);
+        }
+        .round-subtitle {
+            font-family: 'Crimson Text', serif; font-style: italic;
+            font-size: 1.15rem; color: var(--muted); margin-bottom: 2rem;
+        }
+        .round-info {
+            display: flex; gap: 2.5rem; justify-content: center; margin-bottom: 2.5rem; flex-wrap: wrap;
+        }
+        .round-info-item { display: flex; flex-direction: column; align-items: center; gap: 0.2rem; }
+        .rii-label {
+            font-family: 'Cinzel', serif; font-size: 0.65rem;
+            letter-spacing: 0.2em; color: var(--muted); text-transform: uppercase;
+        }
+        .rii-value { font-family: 'Cinzel', serif; font-size: 1.1rem; color: var(--cream); font-weight: 600; }
+        .diff-badge {
+            display: inline-block; padding: 0.15rem 0.75rem; border-radius: 20px; font-size: 0.8rem;
+            font-family: 'Cinzel', serif; font-weight: 600; letter-spacing: 0.05em;
+        }
+        .diff-easy   { background: rgba(58,138,74,0.18); color: var(--correct-light); border: 1px solid var(--correct); }
+        .diff-medium { background: rgba(200,168,74,0.12); color: var(--gold-light); border: 1px solid var(--gold-dark); }
+        .diff-hard   { background: rgba(138,42,42,0.18); color: var(--wrong-light); border: 1px solid var(--wrong); }
+
+        /* ── QUESTION SCREEN ── */
+        #question-screen { justify-content: flex-start; padding-top: 1rem; gap: 0; }
+        .q-header {
+            width: 100%; max-width: 720px;
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 0.6rem; padding: 0 0.25rem;
+        }
+        .q-round-label { font-family: 'Cinzel', serif; font-size: 0.7rem; letter-spacing: 0.15em; color: var(--gold-dark); }
+        .q-streak {
+            display: flex; align-items: center; gap: 0.35rem;
+            font-family: 'Cinzel', serif; font-size: 0.85rem; color: var(--cream);
+        }
+        .q-score-display { font-family: 'Cinzel', serif; font-size: 1.05rem; font-weight: 700; color: var(--gold); }
+        .q-score-display span { font-size: 0.65rem; color: var(--muted); margin-right: 0.2rem; }
+
+        .timer-wrap {
+            width: 100%; max-width: 720px; height: 3px;
+            background: rgba(255,255,255,0.05); border-radius: 2px; margin-bottom: 1rem;
+        }
+        .timer-bar {
+            height: 100%; background: linear-gradient(to right, var(--gold), var(--gold-light));
+            border-radius: 2px; transition: width 1s linear, background 0.5s;
+        }
+        .timer-bar.warn { background: linear-gradient(to right, #8a2a2a, var(--wrong-light)); }
+
+        .prog-dots { display: flex; gap: 0.45rem; margin-bottom: 0.9rem; }
+        .pdot {
+            width: 9px; height: 9px; border-radius: 50%;
+            background: var(--bg-card-hover); border: 1px solid var(--border);
+            transition: all 0.3s;
+        }
+        .pdot.ok  { background: var(--correct); border-color: var(--correct-light); }
+        .pdot.bad { background: var(--wrong);   border-color: var(--wrong-light); }
+        .pdot.cur { background: var(--gold-dark); border-color: var(--gold); animation: dotPulse 1s ease-in-out infinite; }
+        @keyframes dotPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.4); } }
+
+        .q-card {
+            width: 100%; max-width: 720px; background: var(--bg-card);
+            border: 1px solid var(--border); border-radius: 8px;
+            padding: 1.5rem 1.75rem; margin-bottom: 1rem;
+        }
+        .q-meta {
+            font-family: 'Cinzel', serif; font-size: 0.68rem; letter-spacing: 0.22em;
+            color: var(--gold-dark); text-transform: uppercase; margin-bottom: 0.9rem;
+        }
+        .q-text { font-family: 'Crimson Text', serif; font-size: clamp(1.05rem, 2.5vw, 1.35rem); color: var(--cream); line-height: 1.5; }
+
+        .opts-grid {
+            width: 100%; max-width: 720px;
+            display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; margin-bottom: 0.75rem;
+        }
+        .opt-btn {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: 6px; padding: 0.9rem 1.1rem; cursor: pointer;
+            text-align: left; transition: all 0.2s;
+            display: flex; align-items: flex-start; gap: 0.65rem;
+        }
+        .opt-btn:hover:not(:disabled) { background: var(--bg-card-hover); border-color: var(--gold-dark); transform: translateY(-1px); }
+        .opt-btn:disabled { cursor: not-allowed; }
+        .opt-letter { font-family: 'Cinzel', serif; font-size: 0.75rem; font-weight: 700; color: var(--gold-dark); min-width: 1.1em; padding-top: 0.15rem; flex-shrink: 0; }
+        .opt-text { font-family: 'Crimson Text', serif; font-size: 0.98rem; color: var(--cream); line-height: 1.4; }
+        .opt-btn.correct { background: var(--correct-bg); border-color: var(--correct); animation: correctPop 0.35s ease; }
+        .opt-btn.correct .opt-letter { color: var(--correct-light); }
+        .opt-btn.wrong { background: var(--wrong-bg); border-color: var(--wrong); animation: shake 0.4s ease; }
+        .opt-btn.wrong .opt-letter { color: var(--wrong-light); }
+        .opt-btn.dimmed { opacity: 0.28; }
+        @keyframes correctPop { 0% { transform: scale(1); } 50% { transform: scale(1.025); } 100% { transform: scale(1); } }
+
+        .ability-row { width: 100%; max-width: 720px; display: flex; justify-content: flex-end; }
+        .ability-btn {
+            font-family: 'Cinzel', serif; font-size: 0.7rem; letter-spacing: 0.1em;
+            color: var(--gold); background: transparent; border: 1px solid var(--gold-dark);
+            border-radius: 4px; padding: 0.45rem 0.9rem; cursor: pointer; transition: all 0.2s;
+            display: flex; align-items: center; gap: 0.4rem;
+        }
+        .ability-btn:hover:not(:disabled) { background: rgba(200,168,74,0.08); border-color: var(--gold); }
+        .ability-btn:disabled { opacity: 0.28; cursor: not-allowed; }
+
+        /* feedback drawer */
+        .feedback-drawer {
+            position: fixed; bottom: 0; left: 0; right: 0;
+            background: linear-gradient(to top, #0e0e1c 60%, rgba(14,14,28,0.95) 100%);
+            border-top: 1px solid var(--border);
+            padding: 1.5rem 2rem; display: flex; flex-direction: column; align-items: center; gap: 0.6rem;
+            transform: translateY(110%); transition: transform 0.4s cubic-bezier(0.16,1,0.3,1); z-index: 20;
+        }
+        .feedback-drawer.open { transform: translateY(0); }
+        .fb-result { font-family: 'Cinzel', serif; font-size: 1.1rem; font-weight: 700; letter-spacing: 0.1em; }
+        .fb-result.ok  { color: var(--correct-light); }
+        .fb-result.bad { color: var(--wrong-light); }
+        .fb-pts { font-family: 'Cinzel', serif; font-size: 0.85rem; color: var(--gold); }
+        .fb-explain { font-family: 'Crimson Text', serif; font-style: italic; font-size: 0.98rem; color: var(--muted); text-align: center; max-width: 520px; }
+
+        /* floating score popup */
+        .score-pop {
+            position: fixed; font-family: 'Cinzel', serif; font-size: 1.6rem; font-weight: 700;
+            color: var(--gold-light); pointer-events: none; z-index: 100;
+            animation: floatUp 1.4s ease forwards;
+        }
+        @keyframes floatUp { 0% { opacity: 1; transform: translateY(0) scale(1); } 100% { opacity: 0; transform: translateY(-90px) scale(1.25); } }
+
+        /* ── ROUND COMPLETE ── */
+        #round-complete-screen { text-align: center; gap: 0; }
+        .rc-label { font-family: 'Cinzel', serif; font-size: 0.75rem; letter-spacing: 0.3em; color: var(--gold-dark); text-transform: uppercase; margin-bottom: 0.4rem; }
+        .rc-title { font-family: 'Cinzel', serif; font-size: clamp(1.7rem, 4.5vw, 3rem); font-weight: 700; color: var(--gold); text-shadow: 0 0 40px var(--gold-glow); margin-bottom: 1.5rem; }
+        .rc-stats { display: flex; gap: 1.5rem; justify-content: center; margin-bottom: 1.75rem; flex-wrap: wrap; }
+        .rc-stat { display: flex; flex-direction: column; align-items: center; gap: 0.2rem; padding: 1rem 1.5rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; min-width: 110px; }
+        .rc-sv { font-family: 'Cinzel', serif; font-size: 2rem; font-weight: 700; color: var(--cream); }
+        .rc-sl { font-family: 'Cinzel', serif; font-size: 0.65rem; letter-spacing: 0.15em; color: var(--muted); text-transform: uppercase; }
+        .unlock-box {
+            background: linear-gradient(135deg, rgba(200,168,74,0.08), rgba(200,168,74,0.03));
+            border: 1px solid var(--gold-dark); border-radius: 8px;
+            padding: 1rem 2rem; margin-bottom: 1.75rem; text-align: center; display: none;
+        }
+        .unlock-box.on { display: block; animation: fadeSlide 0.5s ease; }
+        .unlock-label { font-family: 'Cinzel', serif; font-size: 0.7rem; letter-spacing: 0.22em; color: var(--gold); text-transform: uppercase; margin-bottom: 0.25rem; }
+        .unlock-name { font-family: 'Cinzel', serif; font-size: 1.05rem; color: var(--cream); }
+
+        /* ── FINAL SCREEN ── */
+        #final-screen { text-align: center; gap: 0; padding-top: 2.5rem; padding-bottom: 3rem; justify-content: flex-start; }
+        .final-intro { font-family: 'Crimson Text', serif; font-style: italic; font-size: 1rem; color: var(--muted); letter-spacing: 0.1em; margin-bottom: 0.5rem; }
+        .final-player { font-family: 'Cinzel', serif; font-size: 1.4rem; color: var(--cream); margin-bottom: 0.2rem; }
+        .final-title-label { font-family: 'Cinzel', serif; font-size: 0.7rem; letter-spacing: 0.3em; color: var(--gold-dark); text-transform: uppercase; margin: 1.25rem 0 0.4rem; }
+        .final-title { font-family: 'Cinzel', serif; font-size: clamp(1.8rem, 5.5vw, 3.5rem); font-weight: 900; color: var(--gold); letter-spacing: 0.2em; text-shadow: 0 0 50px var(--gold-glow); animation: titlePulse 3s ease-in-out infinite; margin-bottom: 0.5rem; }
+        .final-title-desc { font-family: 'Crimson Text', serif; font-style: italic; font-size: 1.05rem; color: var(--muted); max-width: 440px; margin: 0 auto 1.5rem; line-height: 1.6; }
+        .final-score-num { font-family: 'Cinzel', serif; font-size: 3.5rem; font-weight: 700; color: var(--cream); line-height: 1; }
+        .final-score-lbl { font-family: 'Cinzel', serif; font-size: 0.65rem; letter-spacing: 0.22em; color: var(--muted); text-transform: uppercase; margin-bottom: 1.5rem; }
+        .final-stats { display: flex; gap: 1.25rem; justify-content: center; margin-bottom: 2rem; flex-wrap: wrap; }
+        .final-stat { text-align: center; padding: 0.7rem 1.25rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px; }
+        .fsv { font-family: 'Cinzel', serif; font-size: 1.5rem; font-weight: 700; color: var(--cream); }
+        .fsl { font-family: 'Cinzel', serif; font-size: 0.62rem; letter-spacing: 0.15em; color: var(--muted); text-transform: uppercase; }
+        .cards-label { font-family: 'Cinzel', serif; font-size: 0.72rem; letter-spacing: 0.25em; color: var(--gold-dark); text-transform: uppercase; margin-bottom: 1rem; }
+        .char-cards { display: flex; gap: 0.9rem; justify-content: center; flex-wrap: wrap; margin-bottom: 2rem; }
+        .ccard {
+            width: 148px; background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: 8px; padding: 1.2rem 0.9rem; text-align: center; position: relative; overflow: hidden;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .ccard::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(to right, transparent, var(--gold), transparent); }
+        .ccard:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(200,168,74,0.15); }
+        .ccard.locked { opacity: 0.28; filter: grayscale(1); }
+        .ccard.locked::before { background: linear-gradient(to right, transparent, var(--muted), transparent); }
+        .cc-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+        .cc-name { font-family: 'Cinzel', serif; font-size: 0.82rem; font-weight: 700; color: var(--gold); margin-bottom: 0.2rem; }
+        .ccard.locked .cc-name { color: var(--muted); }
+        .cc-role { font-family: 'Cinzel', serif; font-size: 0.6rem; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 0.5rem; }
+        .cc-quote { font-family: 'Crimson Text', serif; font-style: italic; font-size: 0.82rem; color: var(--cream); opacity: 0.8; line-height: 1.35; }
+        .ccard.locked .cc-quote { color: var(--muted); }
+        .cc-lock { font-family: 'Cinzel', serif; font-size: 0.6rem; letter-spacing: 0.08em; color: var(--muted); margin-top: 0.4rem; }
+
+        /* ── Animations ── */
+        @keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+        @keyframes fadeSlide { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+        .fade-in { animation: fadeSlide 0.5s ease forwards; }
+
+        /* ── Responsive ── */
+        @media (max-width: 580px) {
+            .opts-grid { grid-template-columns: 1fr; }
+            .round-info { gap: 1.5rem; }
+            .ccard { width: 130px; }
+            .rc-stats { gap: 1rem; }
+            .final-stats { gap: 1rem; }
+        }
+    </style>
+</head>
+<body>
+<canvas id="particles"></canvas>
+
+<!-- ══ INTRO SCREEN ══ -->
+<div class="screen active" id="intro-screen">
+    <p class="ornament">✦ ✦ ✦</p>
+    <h1 class="game-title">THE PURGING<br>TRIALS</h1>
+    <p class="game-subtitle">A Powerless Trilogy Quiz</p>
+    <div class="divider"></div>
+    <p class="intro-tagline">"In a world where your power determines your worth,<br>how far can an Ordinary truly go?"</p>
+    <div class="intro-form">
+        <label for="pname">Enter your name, Contestant</label>
+        <input type="text" id="pname" placeholder="Your name…" maxlength="22" autocomplete="off">
+        <button class="btn-primary" onclick="startGame()">Enter the Trials</button>
+    </div>
+</div>
+
+<!-- ══ ROUND INTRO SCREEN ══ -->
+<div class="screen" id="round-intro-screen">
+    <p class="round-number" id="ri-num">ROUND I</p>
+    <h2 class="round-name" id="ri-name">The Slums</h2>
+    <p class="round-subtitle" id="ri-sub">Where Ordinaries survive in the shadows</p>
+    <div class="divider"></div>
+    <div class="round-info">
+        <div class="round-info-item"><span class="rii-label">Questions</span><span class="rii-value">5</span></div>
+        <div class="round-info-item"><span class="rii-label">Points Each</span><span class="rii-value" id="ri-pts">100</span></div>
+        <div class="round-info-item"><span class="rii-label">Difficulty</span><span class="rii-value"><span class="diff-badge" id="ri-diff">Easy</span></span></div>
+    </div>
+    <button class="btn-primary" onclick="startRound()">Begin</button>
+</div>
+
+<!-- ══ QUESTION SCREEN ══ -->
+<div class="screen" id="question-screen">
+    <div class="q-header">
+        <span class="q-round-label" id="q-rlabel">ROUND I — THE SLUMS</span>
+        <div class="q-streak"><span>🔥</span><span id="q-streak">0</span></div>
+        <div class="q-score-display"><span>SCORE </span><span id="q-score">0</span></div>
+    </div>
+    <div class="timer-wrap"><div class="timer-bar" id="timer-bar" style="width:100%"></div></div>
+    <div class="prog-dots" id="prog-dots"></div>
+    <div class="q-card">
+        <p class="q-meta" id="q-meta">QUESTION 1 OF 5</p>
+        <p class="q-text" id="q-text">Loading…</p>
+    </div>
+    <div class="opts-grid" id="opts-grid"></div>
+    <div class="ability-row">
+        <button class="ability-btn" id="ability-btn" onclick="useAbility()">
+            ✨ Empath's Sight <span id="ability-tag">(1 use)</span>
+        </button>
+    </div>
+    <div class="feedback-drawer" id="feedback-drawer">
+        <p class="fb-result" id="fb-result">Correct!</p>
+        <p class="fb-pts" id="fb-pts"></p>
+        <p class="fb-explain" id="fb-explain"></p>
+        <button class="btn-primary" onclick="nextQuestion()">Continue</button>
+    </div>
+</div>
+
+<!-- ══ ROUND COMPLETE SCREEN ══ -->
+<div class="screen" id="round-complete-screen">
+    <p class="rc-label" id="rc-label">Round I Complete</p>
+    <h2 class="rc-title" id="rc-title">The Slums — Cleared</h2>
+    <div class="divider"></div>
+    <div class="rc-stats">
+        <div class="rc-stat"><span class="rc-sv" id="rc-correct">0/5</span><span class="rc-sl">Correct</span></div>
+        <div class="rc-stat"><span class="rc-sv" id="rc-pts">+0</span><span class="rc-sl">Points</span></div>
+        <div class="rc-stat"><span class="rc-sv" id="rc-streak">0</span><span class="rc-sl">Best Streak</span></div>
+    </div>
+    <div class="unlock-box" id="unlock-box">
+        <p class="unlock-label">✦ Card Unlocked ✦</p>
+        <p class="unlock-name" id="unlock-cname">Paedyn Gray</p>
+    </div>
+    <button class="btn-primary" id="rc-btn" onclick="nextRound()">Next Round</button>
+</div>
+
+<!-- ══ FINAL SCREEN ══ -->
+<div class="screen" id="final-screen">
+    <p class="final-intro">The trials have ended,</p>
+    <p class="final-player" id="final-player">Contestant</p>
+    <div class="divider"></div>
+    <p class="final-title-label">You have earned the title of</p>
+    <h2 class="final-title" id="final-title">THE ORDINARY</h2>
+    <p class="final-title-desc" id="final-title-desc">You survived. In Ilya, that alone is a feat.</p>
+    <div class="divider"></div>
+    <div class="final-score-num" id="final-score">0</div>
+    <div class="final-score-lbl">Total Points</div>
+    <div class="final-stats">
+        <div class="final-stat"><div class="fsv" id="fs-accuracy">0%</div><div class="fsl">Accuracy</div></div>
+        <div class="final-stat"><div class="fsv" id="fs-streak">0</div><div class="fsl">Best Streak</div></div>
+        <div class="final-stat"><div class="fsv" id="fs-correct">0/15</div><div class="fsl">Correct</div></div>
+    </div>
+    <div class="divider"></div>
+    <p class="cards-label">Cards Collected</p>
+    <div class="char-cards" id="char-cards"></div>
+    <button class="btn-primary" onclick="resetGame()">Play Again</button>
+    <br><br>
+</div>
+
+<script>
+// ══════════════════════════════════════
+//  GAME DATA
+// ══════════════════════════════════════
+const ROUNDS = [
+    { id: 0, name: "The Slums",         sub: "Where Ordinaries survive in the shadows",            diff: "Easy",   diffClass: "diff-easy",   pts: 100, label: "ROUND I — THE SLUMS" },
+    { id: 1, name: "The Purging Trials",sub: "Where the weak are eliminated and legends are born", diff: "Medium", diffClass: "diff-medium", pts: 200, label: "ROUND II — THE TRIALS" },
+    { id: 2, name: "The Palace",        sub: "Where truth, power, and secrets collide",            diff: "Hard",   diffClass: "diff-hard",   pts: 300, label: "ROUND III — THE PALACE" }
+];
+
+const QUESTIONS = [
+    // ── Round 0 · Easy ──
+    {
+        r: 0,
+        q: "What is the name of the kingdom where the Powerless Trilogy takes place?",
+        opts: ["Eldara", "Vael", "Ilya", "Noria"], ci: 2,
+        explain: "The kingdom of Ilya is a brutal, divided world where those born with powers reign supreme — and those without are considered less than human."
+    },
+    {
+        r: 0,
+        q: "What is the full name of the Powerless Trilogy's heroine?",
+        opts: ["Pae Silver", "Paedyn Gray", "Paedyn Stone", "Pae Asher"], ci: 1,
+        explain: "Paedyn Gray — brave, resourceful, and armed with nothing but her wits. She is the Ordinary who dares to survive in a world built to destroy her."
+    },
+    {
+        r: 0,
+        q: "What do citizens of Ilya call those born without any powers or abilities?",
+        opts: ["Lessers", "Mundanes", "Normals", "Ordinaries"], ci: 3,
+        explain: "Ordinaries are considered the lowest of the low in Ilya — born without gifts, deemed unworthy of a place in the kingdom's brutal hierarchy."
+    },
+    {
+        r: 0,
+        q: "What ability does Paedyn pretend to have in order to survive?",
+        opts: ["Seer", "Telepath", "Empath", "Healer"], ci: 2,
+        explain: "Paedyn's father spent years training her to mimic an Empath — someone who reads and feels the emotions of others — to keep his Ordinary daughter alive."
+    },
+    {
+        r: 0,
+        q: "What is the title of the FIRST book in the Powerless Trilogy?",
+        opts: ["Reckless", "Ruthless", "Fearless", "Powerless"], ci: 3,
+        explain: "Powerless is where it all begins — Paedyn Gray entering a competition she was never meant to survive, armed with deception, determination, and dangerous wit."
+    },
+    // ── Round 1 · Medium ──
+    {
+        r: 1,
+        q: "What is the name of the deadly competition at the heart of the first book?",
+        opts: ["The Elite Tournament", "The Royal Contest", "The Gifted Games", "The Purging Trials"], ci: 3,
+        explain: "The Purging Trials are Ilya's most brutal tradition — a deadly competition designed to test the kingdom's Elites and expose any Ordinaries hiding among them."
+    },
+    {
+        r: 1,
+        q: "What is the last name of the royal family who rules Ilya?",
+        opts: ["Crest", "Knox", "Vale", "Azer"], ci: 3,
+        explain: "The Azer family holds absolute power over Ilya. Their name inspires both reverence and dread — and their sons, Kai and Kitt, are central to the story."
+    },
+    {
+        r: 1,
+        q: "What is the name of Prince Kai's older brother?",
+        opts: ["Kade", "Kael", "Kiran", "Kitt"], ci: 3,
+        explain: "Kitt Azer — Crown Prince of Ilya and Kai's older brother. Compassionate and principled where Kai is cold and calculating, the two princes couldn't be more different."
+    },
+    {
+        r: 1,
+        q: "What nickname does Paedyn earn throughout her time in the Purging Trials?",
+        opts: ["The Pale Hunter", "The Silver Shadow", "The Lost Ordinary", "The Gray Ghost"], ci: 3,
+        explain: "\"The Gray Ghost\" — a name whispered across Ilya with equal parts awe and unease. Paedyn earns it for her uncanny ability to slip through danger like a phantom."
+    },
+    {
+        r: 1,
+        q: "What is the title of the SECOND book in the Powerless Trilogy?",
+        opts: ["Fearless", "Ruthless", "Relentless", "Reckless"], ci: 3,
+        explain: "Reckless hurls Paedyn and Kai into even greater danger — pushing their complicated feelings, their world, and their survival instincts to the absolute breaking point."
+    },
+    // ── Round 2 · Hard ──
+    {
+        r: 2,
+        q: "What are citizens of Ilya who possess powers and abilities called?",
+        opts: ["The Chosen", "The Gifted", "The Powered", "Elites"], ci: 3,
+        explain: "Elites are those blessed with extraordinary abilities in Ilya. They hold every privilege the kingdom offers — built on a system that crushes anyone born without power."
+    },
+    {
+        r: 2,
+        q: "Who trained Paedyn from childhood to survive and pass as an Elite?",
+        opts: ["A rebel Ordinary", "Her mother", "Kitt Azer", "Her father"], ci: 3,
+        explain: "Paedyn's father knew an Ordinary daughter had no chance in Ilya. He trained her relentlessly — honing her instincts, her deception, and her will to live — until mimicry became second nature."
+    },
+    {
+        r: 2,
+        q: "What is Kitt Azer's official title in the kingdom of Ilya?",
+        opts: ["The Warden", "The Enforcer", "The Champion", "Crown Prince"], ci: 3,
+        explain: "Kitt Azer is the Crown Prince of Ilya — the heir to the throne. His sense of justice and quiet compassion set him apart from the ruthless world he's destined to inherit."
+    },
+    {
+        r: 2,
+        q: "The Powerless Trilogy alternates between which characters' perspectives?",
+        opts: ["Only Paedyn's", "Paedyn and Kitt's", "Only Kai's", "Both Paedyn and Kai's"], ci: 3,
+        explain: "Lauren Roberts tells the story through both Paedyn Gray and Kai Azer — giving readers a raw, intimate look at both sides of their charged, combustible dynamic."
+    },
+    {
+        r: 2,
+        q: "What is the title of the THIRD and final book in the Powerless Trilogy?",
+        opts: ["Ruthless", "Endless", "Relentless", "Fearless"], ci: 3,
+        explain: "Fearless is the breathtaking conclusion to Lauren Roberts' trilogy — where every secret is laid bare, every allegiance tested, and the fate of Ilya hangs in the balance."
+    }
+];
+
+const CHAR_CARDS = [
+    { id: "paedyn", icon: "⚔️", name: "Paedyn Gray",    role: "The Gray Ghost",  quote: '"Ordinary. Fighter. Survivor. She cannot be caught."',                      pts: 200 },
+    { id: "kai",    icon: "🌑", name: "Kai Azer",        role: "Prince of Ilya",  quote: '"Cold. Calculating. Complicated. He cannot be escaped."',                    pts: 500 },
+    { id: "kitt",   icon: "⚖️", name: "Kitt Azer",       role: "Crown Prince",    quote: '"Just. Gentle. Burdened. He cannot ignore what is wrong."',                  pts: 900 },
+    { id: "ghost",  icon: "✨", name: "The Gray Ghost",  role: "Legend of Ilya",  quote: '"She cannot be caught, cannot be killed, cannot be forgotten."',             pts: 1500 }
+];
+
+const TITLES = [
+    { min: 0,    name: "The Ordinary",     desc: "You survived the trials. In Ilya, that alone is no small thing." },
+    { min: 300,  name: "The Gifted",       desc: "There is more to you than meets the eye. Ilya is starting to notice." },
+    { min: 700,  name: "The Elite",        desc: "You have proven yourself worthy of standing among Ilya's finest." },
+    { min: 1100, name: "Trial Champion",   desc: "The crowd chants your name. You have earned your place in the trials." },
+    { min: 1500, name: "The Enforcer",     desc: "Fear walks a step ahead of you. Your knowledge of Ilya is formidable." },
+    { min: 1900, name: "The Gray Ghost",   desc: '"She cannot be caught, cannot be killed, cannot be forgotten." Neither, it seems, can you.' }
+];
+
+// ══════════════════════════════════════
+//  GAME STATE
+// ══════════════════════════════════════
+const G = {
+    name: '', score: 0, streak: 0, maxStreak: 0,
+    abilityUsed: false,
+    results: {},       // globalIndex → bool
+    roundIdx: 0,
+    roundQIdxs: [],    // global indices for current round's questions (shuffled)
+    qInRound: 0,       // 0-4
+    displayQ: null,    // shuffled question to render
+    roundStartScore: 0,
+    roundBestStreak: 0,
+    answered: false,
+    timerVal: 20,
+    timerInterval: null,
+    unlocked: new Set(),
+};
+
+// ══════════════════════════════════════
+//  PARTICLES
+// ══════════════════════════════════════
+const cv = document.getElementById('particles');
+const cx = cv.getContext('2d');
+let pts = [];
+
+function resizeCv() { cv.width = window.innerWidth; cv.height = window.innerHeight; }
+function mkPt() {
+    return {
+        x: Math.random() * cv.width, y: Math.random() * cv.height,
+        sz: Math.random() * 1.8 + 0.4, op: Math.random() * 0.45 + 0.08,
+        spd: Math.random() * 0.25 + 0.08,
+        tw: Math.random() * Math.PI * 2, tws: Math.random() * 0.018 + 0.004
+    };
+}
+function initPts() {
+    resizeCv(); pts = [];
+    const n = Math.min(130, Math.floor(cv.width * cv.height / 7500));
+    for (let i = 0; i < n; i++) pts.push(mkPt());
+}
+function animPts() {
+    cx.clearRect(0, 0, cv.width, cv.height);
+    pts.forEach(p => {
+        p.tw += p.tws; p.y -= p.spd;
+        if (p.y < -4) { p.y = cv.height + 4; p.x = Math.random() * cv.width; }
+        const a = p.op * (0.5 + 0.5 * Math.sin(p.tw));
+        cx.beginPath(); cx.arc(p.x, p.y, p.sz, 0, Math.PI * 2);
+        cx.fillStyle = `rgba(200,168,74,${a})`; cx.fill();
+    });
+    requestAnimationFrame(animPts);
+}
+window.addEventListener('resize', resizeCv);
+initPts(); animPts();
+
+// ══════════════════════════════════════
+//  HELPERS
+// ══════════════════════════════════════
+function showScreen(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    const t = document.getElementById(id);
+    requestAnimationFrame(() => t.classList.add('active'));
+}
+
+function shuffle(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+}
+
+function buildDisplayQ(q) {
+    // Shuffle options so answer isn't always in same slot
+    const map = shuffle([0, 1, 2, 3]);
+    return {
+        text: q.text || q.q,
+        options: map.map(i => q.opts[i]),
+        correct: map.indexOf(q.ci),
+        explain: q.explain,
+    };
+}
+
+function getTitle() {
+    let t = TITLES[0];
+    for (const tt of TITLES) if (G.score >= tt.min) t = tt;
+    return t;
+}
+
+// ══════════════════════════════════════
+//  INTRO
+// ══════════════════════════════════════
+document.getElementById('pname').addEventListener('keydown', e => { if (e.key === 'Enter') startGame(); });
+
+function startGame() {
+    const raw = document.getElementById('pname').value.trim();
+    if (!raw) {
+        const el = document.getElementById('pname');
+        el.classList.add('error');
+        setTimeout(() => el.classList.remove('error'), 600);
+        el.focus();
+        return;
+    }
+    G.name = raw; G.score = 0; G.streak = 0; G.maxStreak = 0;
+    G.abilityUsed = false; G.results = {}; G.roundIdx = 0;
+    G.roundBestStreak = 0; G.unlocked = new Set();
+    showRoundIntro(0);
+}
+
+// ══════════════════════════════════════
+//  ROUND INTRO
+// ══════════════════════════════════════
+function showRoundIntro(idx) {
+    G.roundIdx = idx;
+    G.roundStartScore = G.score;
+    G.roundBestStreak = 0;
+    const r = ROUNDS[idx];
+    const nums = ['I', 'II', 'III'];
+    document.getElementById('ri-num').textContent = `ROUND ${nums[idx]}`;
+    document.getElementById('ri-name').textContent = r.name;
+    document.getElementById('ri-sub').textContent = r.sub;
+    document.getElementById('ri-pts').textContent = r.pts;
+    const d = document.getElementById('ri-diff');
+    d.textContent = r.diff; d.className = 'diff-badge ' + r.diffClass;
+    showScreen('round-intro-screen');
+}
+
+function startRound() {
+    G.roundQIdxs = shuffle(
+        QUESTIONS.map((q, i) => ({ ...q, gi: i })).filter(q => q.r === G.roundIdx).map(q => q.gi)
+    );
+    G.qInRound = 0;
+    renderQuestion();
+}
+
+// ══════════════════════════════════════
+//  QUESTION
+// ══════════════════════════════════════
+function renderQuestion() {
+    G.answered = false;
+    const gi = G.roundQIdxs[G.qInRound];
+    G.displayQ = buildDisplayQ(QUESTIONS[gi]);
+    const r = ROUNDS[G.roundIdx];
+
+    document.getElementById('q-rlabel').textContent = r.label;
+    document.getElementById('q-score').textContent = G.score;
+    document.getElementById('q-streak').textContent = G.streak;
+    document.getElementById('q-meta').textContent = `QUESTION ${G.qInRound + 1} OF 5 · ${r.pts} PTS`;
+    document.getElementById('q-text').textContent = G.displayQ.text;
+
+    // Dots
+    const dc = document.getElementById('prog-dots');
+    dc.innerHTML = '';
+    for (let i = 0; i < 5; i++) {
+        const d = document.createElement('div');
+        d.className = 'pdot';
+        const gii = G.roundQIdxs[i];
+        if (i < G.qInRound) d.classList.add(G.results[gii] ? 'ok' : 'bad');
+        else if (i === G.qInRound) d.classList.add('cur');
+        dc.appendChild(d);
+    }
+
+    // Options
+    const grid = document.getElementById('opts-grid');
+    grid.innerHTML = '';
+    ['A', 'B', 'C', 'D'].forEach((L, i) => {
+        const b = document.createElement('button');
+        b.className = 'opt-btn';
+        b.innerHTML = `<span class="opt-letter">${L}</span><span class="opt-text">${G.displayQ.options[i]}</span>`;
+        b.onclick = () => pick(i);
+        grid.appendChild(b);
+    });
+
+    // Ability
+    document.getElementById('ability-btn').disabled = G.abilityUsed;
+    document.getElementById('ability-tag').textContent = G.abilityUsed ? '(used)' : '(1 use)';
+
+    // Feedback
+    document.getElementById('feedback-drawer').classList.remove('open');
+
+    startTimer();
+    showScreen('question-screen');
+}
+
+// ── Timer ──
+function startTimer() {
+    clearInterval(G.timerInterval);
+    G.timerVal = 20;
+    const bar = document.getElementById('timer-bar');
+    bar.style.width = '100%'; bar.classList.remove('warn');
+    G.timerInterval = setInterval(() => {
+        G.timerVal--;
+        bar.style.width = (G.timerVal / 20 * 100) + '%';
+        if (G.timerVal <= 6) bar.classList.add('warn');
+        if (G.timerVal <= 0) { clearInterval(G.timerInterval); if (!G.answered) timeout(); }
+    }, 1000);
+}
+
+function timeout() {
+    G.answered = true;
+    disableOpts();
+    const gi = G.roundQIdxs[G.qInRound];
+    highlightCorrect();
+    G.streak = 0; G.results[gi] = false;
+    document.getElementById('q-streak').textContent = G.streak;
+    openFeedback(false, 0, G.displayQ.explain, true);
+}
+
+// ── Answer ──
+function pick(i) {
+    if (G.answered) return;
+    G.answered = true;
+    clearInterval(G.timerInterval);
+
+    const gi = G.roundQIdxs[G.qInRound];
+    const isOk = i === G.displayQ.correct;
+    const r = ROUNDS[G.roundIdx];
+
+    disableOpts();
+
+    const btns = document.getElementById('opts-grid').querySelectorAll('.opt-btn');
+    btns[G.displayQ.correct].classList.add('correct');
+    if (!isOk) btns[i].classList.add('wrong');
+
+    if (isOk) {
+        G.streak++; G.maxStreak = Math.max(G.maxStreak, G.streak);
+        G.roundBestStreak = Math.max(G.roundBestStreak, G.streak);
+
+        const sBonus = G.streak >= 4 ? 75 : G.streak >= 3 ? 50 : G.streak >= 2 ? 25 : 0;
+        const tBonus = G.timerVal >= 15 ? 30 : 0;
+        const earned = r.pts + sBonus + tBonus;
+        G.score += earned;
+        G.results[gi] = true;
+        document.getElementById('q-score').textContent = G.score;
+        document.getElementById('q-streak').textContent = G.streak;
+        spawnPop(earned);
+        openFeedback(true, earned, G.displayQ.explain, false, sBonus, tBonus);
+    } else {
+        G.streak = 0; G.results[gi] = false;
+        document.getElementById('q-streak').textContent = G.streak;
+        openFeedback(false, 0, G.displayQ.explain, false);
+    }
+}
+
+function disableOpts() {
+    document.getElementById('opts-grid').querySelectorAll('.opt-btn').forEach(b => b.disabled = true);
+}
+
+function highlightCorrect() {
+    const btns = document.getElementById('opts-grid').querySelectorAll('.opt-btn');
+    btns[G.displayQ.correct].classList.add('correct');
+}
+
+function spawnPop(pts) {
+    const el = document.createElement('div');
+    el.className = 'score-pop';
+    el.textContent = '+' + pts;
+    el.style.left = (30 + Math.random() * 40) + '%';
+    el.style.top  = '35%';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 1500);
+}
+
+function openFeedback(ok, pts, explain, timedOut, sBonus = 0, tBonus = 0) {
+    const resEl  = document.getElementById('fb-result');
+    const ptsEl  = document.getElementById('fb-pts');
+    const expEl  = document.getElementById('fb-explain');
+
+    if (timedOut) {
+        resEl.textContent = "⏰  Time's Up!"; resEl.className = 'fb-result bad';
+        ptsEl.textContent = 'No points this time.';
+    } else if (ok) {
+        const msgs = ['✦ Correct!', '✦ Well done!', '✦ Right!', '✦ Impressive!'];
+        resEl.textContent = msgs[Math.floor(Math.random() * msgs.length)]; resEl.className = 'fb-result ok';
+        let s = `+${pts} points`;
+        if (sBonus) s += `  ·  streak bonus +${sBonus}`;
+        if (tBonus) s += `  ·  speed bonus +${tBonus}`;
+        ptsEl.textContent = s;
+    } else {
+        const msgs = ['Incorrect.', 'Not quite.', 'Wrong answer.'];
+        resEl.textContent = msgs[Math.floor(Math.random() * msgs.length)]; resEl.className = 'fb-result bad';
+        ptsEl.textContent = 'No points awarded.';
+    }
+    expEl.textContent = explain;
+    document.getElementById('feedback-drawer').classList.add('open');
+}
+
+function nextQuestion() {
+    document.getElementById('feedback-drawer').classList.remove('open');
+    G.qInRound++;
+    if (G.qInRound >= 5) showRoundComplete();
+    else renderQuestion();
+}
+
+// ── Ability ──
+function useAbility() {
+    if (G.abilityUsed || G.answered) return;
+    G.abilityUsed = true;
+    document.getElementById('ability-btn').disabled = true;
+    document.getElementById('ability-tag').textContent = '(used)';
+
+    const btns = [...document.getElementById('opts-grid').querySelectorAll('.opt-btn')];
+    const wrongs = [0, 1, 2, 3].filter(i => i !== G.displayQ.correct);
+    shuffle(wrongs).slice(0, 2).forEach(i => {
+        btns[i].classList.add('dimmed'); btns[i].disabled = true;
+    });
+}
+
+// ══════════════════════════════════════
+//  ROUND COMPLETE
+// ══════════════════════════════════════
+function showRoundComplete() {
+    const nums = ['I', 'II', 'III'];
+    const r = ROUNDS[G.roundIdx];
+    const correct = G.roundQIdxs.filter(i => G.results[i]).length;
+    const earned  = G.score - G.roundStartScore;
+
+    document.getElementById('rc-label').textContent = `Round ${nums[G.roundIdx]} Complete`;
+    document.getElementById('rc-title').textContent = `${r.name} — Cleared`;
+    document.getElementById('rc-correct').textContent = `${correct}/5`;
+    document.getElementById('rc-pts').textContent = `+${earned}`;
+    document.getElementById('rc-streak').textContent = G.roundBestStreak;
+
+    // Check unlocks
+    const box = document.getElementById('unlock-box');
+    const newCard = CHAR_CARDS.find(c => G.score >= c.pts && !G.unlocked.has(c.id));
+    if (newCard) {
+        G.unlocked.add(newCard.id);
+        document.getElementById('unlock-cname').textContent = newCard.name;
+        box.classList.add('on');
+    } else {
+        box.classList.remove('on');
+    }
+
+    const rcBtn = document.getElementById('rc-btn');
+    rcBtn.textContent = G.roundIdx >= 2 ? 'See Final Results' : 'Next Round';
+    showScreen('round-complete-screen');
+}
+
+function nextRound() {
+    if (G.roundIdx >= 2) showFinalScreen();
+    else showRoundIntro(G.roundIdx + 1);
+}
+
+// ══════════════════════════════════════
+//  FINAL SCREEN
+// ══════════════════════════════════════
+function showFinalScreen() {
+    CHAR_CARDS.forEach(c => { if (G.score >= c.pts) G.unlocked.add(c.id); });
+
+    const titleData = getTitle();
+    document.getElementById('final-player').textContent = G.name;
+    document.getElementById('final-title').textContent = titleData.name.toUpperCase();
+    document.getElementById('final-title-desc').textContent = titleData.desc;
+
+    animCount('final-score', G.score, 900);
+
+    const totalCorrect = Object.values(G.results).filter(Boolean).length;
+    document.getElementById('fs-accuracy').textContent = Math.round(totalCorrect / 15 * 100) + '%';
+    document.getElementById('fs-streak').textContent = G.maxStreak;
+    document.getElementById('fs-correct').textContent = `${totalCorrect}/15`;
+
+    // Cards
+    const cc = document.getElementById('char-cards');
+    cc.innerHTML = '';
+    CHAR_CARDS.forEach(c => {
+        const unlocked = G.unlocked.has(c.id);
+        const el = document.createElement('div');
+        el.className = 'ccard' + (unlocked ? '' : ' locked');
+        el.innerHTML = `
+            <div class="cc-icon">${c.icon}</div>
+            <div class="cc-name">${c.name}</div>
+            <div class="cc-role">${c.role}</div>
+            <div class="cc-quote">${unlocked ? c.quote : '???'}</div>
+            ${!unlocked ? `<div class="cc-lock">🔒 ${c.pts} pts</div>` : ''}
+        `;
+        cc.appendChild(el);
+    });
+
+    showScreen('final-screen');
+}
+
+function animCount(id, target, ms) {
+    const el = document.getElementById(id);
+    const step = Math.ceil(target / (ms / 16));
+    let cur = 0;
+    const iv = setInterval(() => {
+        cur = Math.min(cur + step, target);
+        el.textContent = cur;
+        if (cur >= target) clearInterval(iv);
+    }, 16);
+}
+
+// ══════════════════════════════════════
+//  RESET
+// ══════════════════════════════════════
+function resetGame() {
+    Object.assign(G, {
+        score: 0, streak: 0, maxStreak: 0, abilityUsed: false,
+        results: {}, roundIdx: 0, roundStartScore: 0, roundBestStreak: 0,
+        unlocked: new Set()
+    });
+    document.getElementById('pname').value = '';
+    showScreen('intro-screen');
+}
+</script>
+</body>
+</html>
